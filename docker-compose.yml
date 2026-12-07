@@ -1,0 +1,20 @@
+services:
+  chromium:
+    image: lscr.io/linuxserver/chromium:latest
+    container_name: selkies-chromium
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Denver
+      - CHROME_CLI=https://www.google.com
+      # Optional: uncomment to add a login password on top of GitHub's own auth
+      # - CUSTOM_USER=user
+      # - PASSWORD=changeme
+    volumes:
+      - ./config:/config
+    ports:
+      - "3000:3000"
+    shm_size: "2gb"
+    restart: unless-stopped
